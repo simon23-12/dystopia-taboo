@@ -1,0 +1,19 @@
+{
+  "name": "Taboo: Dystopia",
+  "short_name": "Taboo",
+  "description": "Taboo card game with 30 dystopia terms for the English Q2 course.",
+  "start_url": "./",
+  "scope": "./",
+  "id": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#1c1e1d",
+  "theme_color": "#1c1e1d",
+  "lang": "en",
+  "categories": ["education", "games"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
