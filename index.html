@@ -41,7 +41,7 @@ h1 span{color:var(--red)}
 .stat{background:var(--bg2);border-radius:12px;padding:8px 12px}
 .stat b{display:block;font:700 24px/1.1 Oswald,sans-serif;font-variant-numeric:tabular-nums}
 .stat small{color:var(--mute);font-size:13px}
-.stat.ok b{color:#4cc983}.stat.no b{color:#ff6a5f}
+.stat.s-ok b{color:#4cc983}.stat.s-no b{color:#ff6a5f}
 .timer{display:flex;align-items:center;gap:12px}
 .bar{flex:1;height:12px;background:var(--bg2);border-radius:99px;overflow:hidden}
 .bar i{display:block;height:100%;width:100%;background:var(--ink);border-radius:99px;transform-origin:left;transition:background .3s}
@@ -108,13 +108,13 @@ h1 span{color:var(--red)}
 </svg>
 <div class="app">
   <header>
-    <h1><svg width="34" height="22" style="color:var(--red)"><use href="#eye"/></svg>TABOO<span>·</span>DYSTOPIA</h1>
+    <h1><svg width="34" height="21" viewBox="0 0 200 120" style="color:var(--red)"><use href="#eye" width="200" height="120"/></svg>TABOO<span>·</span>DYSTOPIA</h1>
     <div style="display:flex;gap:8px"><button class="icon-btn" id="rulesBtn">Rules</button><button class="icon-btn" id="newBtn">New game</button></div>
   </header>
   <div class="stats">
     <div class="stat"><b id="sCard">1/30</b><small>Card</small></div>
-    <div class="stat ok"><b id="sOk">0</b><small>Guessed</small></div>
-    <div class="stat no"><b id="sNo">0</b><small>Missed</small></div>
+    <div class="stat s-ok"><b id="sOk">0</b><small>Guessed</small></div>
+    <div class="stat s-no"><b id="sNo">0</b><small>Missed</small></div>
   </div>
   <div class="timer" id="timer"><div class="bar"><i id="barFill"></i></div><div class="secs" id="secs">30</div></div>
   <main class="stage" id="stage"></main>
@@ -185,7 +185,7 @@ let deck=[],idx=0,ok=[],missed=[],state='cover',tEnd=0,raf=0,lastBeep=-1,actx=nu
 function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 function stats(){$('sCard').textContent=Math.min(idx+1,deck.length)+'/'+deck.length;$('sOk').textContent=ok.length;$('sNo').textContent=missed.length}
 function setTimer(left){const s=Math.ceil(left);secsEl.textContent=s;fill.style.transform='scaleX('+(left/SECS)+')';timerEl.classList.toggle('low',left<=10&&state==='play')}
-function eye(){return '<svg viewBox="0 0 200 120"><use href="#eye"/></svg>'}
+function eye(){return '<svg viewBox="0 0 200 120"><use href="#eye" width="200" height="120"/></svg>'}
 
 function beep(f,d,type='sine',v=.15){try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();const o=actx.createOscillator(),g=actx.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(v,actx.currentTime);g.gain.exponentialRampToValueAtTime(.001,actx.currentTime+d);o.connect(g).connect(actx.destination);o.start();o.stop(actx.currentTime+d)}catch(e){}}
 async function wake(on){try{if(on&&'wakeLock' in navigator&&!lock){lock=await navigator.wakeLock.request('screen');lock.addEventListener('release',()=>lock=null)}else if(!on&&lock){await lock.release();lock=null}}catch(e){}}
