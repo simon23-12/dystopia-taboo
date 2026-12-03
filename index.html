@@ -35,6 +35,8 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,system
 header{display:flex;align-items:center;justify-content:space-between;gap:12px}
 h1{margin:0;font:700 22px/1 Oswald,sans-serif;letter-spacing:.02em;display:flex;align-items:center;gap:8px}
 h1 span{color:var(--red)}
+h1 svg{flex:none}
+@media(hover:none){.hint{display:none}}
 .icon-btn{background:none;border:1px solid var(--line);color:var(--mute);border-radius:10px;height:40px;padding:0 12px;font:600 14px Archivo,sans-serif;cursor:pointer}
 .icon-btn:focus-visible,button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
